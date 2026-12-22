@@ -5,7 +5,7 @@ datlechin-who-replied:
 
     # These translations are used in the extension settings page.
     settings:
-      limit_help: The button is shown on posts with at least this many replies.
+      limit_help: Posts with at least this many replies show the "See who replied" button.
       limit_label: Minimum replies
 
   # Translations in this namespace are used by the forum user interface.

@@ -16,7 +16,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Breaking:** Requires Mentions.
 - **Breaking:** The button is only shown to users with the Search users permission. Guests do not have it by default.
 - **Breaking:** The forum attribute `datlechin-who-replied.limit` is renamed to `whoRepliedLimit`.
-- The setting counts replies, as its label said. It counted distinct users before.
+- The setting counts replies instead of distinct users.
 - The list is loaded from the API, 20 users at a time.
 - An empty or invalid setting resets to the default of 5.
 

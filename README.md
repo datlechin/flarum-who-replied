@@ -36,7 +36,7 @@ php flarum cache:clear
 
 | Setting | Default | Description |
 | --- | --- | --- |
-| Minimum replies | 5 | The button is shown on posts with at least this many replies. |
+| Minimum replies | 5 | Posts with at least this many replies show the "See who replied" button. |
 
 ## Links
 
