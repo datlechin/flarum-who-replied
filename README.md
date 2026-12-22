@@ -38,6 +38,10 @@ php flarum cache:clear
 | --- | --- | --- |
 | Minimum replies | 5 | Posts with at least this many replies show the "See who replied" button. |
 
+## Sponsors
+
+If this extension is useful to you, you can sponsor the work via [GitHub Sponsors](https://github.com/sponsors/datlechin) or [Buy Me a Coffee](https://buymeacoffee.com/ngoquocdat).
+
 ## Links
 
 - [Packagist](https://packagist.org/packages/datlechin/flarum-who-replied)
