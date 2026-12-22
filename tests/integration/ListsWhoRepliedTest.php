@@ -35,7 +35,6 @@ class ListsWhoRepliedTest extends TestCase
                 $this->normalUser(),
                 ['id' => 3, 'username' => 'alice', 'email' => 'alice@machine.local', 'is_email_confirmed' => 1],
                 ['id' => 4, 'username' => 'bob', 'email' => 'bob@machine.local', 'is_email_confirmed' => 1],
-                ['id' => 5, 'username' => 'carol', 'email' => 'carol@machine.local', 'is_email_confirmed' => 1],
             ],
             Discussion::class => [
                 ['id' => 1, 'title' => 'Cast iron', 'created_at' => Carbon::now(), 'last_posted_at' => Carbon::now(), 'user_id' => 2, 'first_post_id' => 1, 'comment_count' => 2],
@@ -139,33 +138,19 @@ class ListsWhoRepliedTest extends TestCase
     #[Test]
     public function replies_the_actor_cannot_see_do_not_count(): void
     {
-        $this->prepareDatabase([
-            Post::class => [
-                ['id' => 4, 'number' => 2, 'discussion_id' => 2, 'created_at' => Carbon::now(), 'user_id' => 5, 'type' => 'comment', 'content' => '<r><POSTMENTION displayname="normal" id="1" number="1" discussionid="1">@"normal"#p1</POSTMENTION></r>'],
-            ],
-            'post_mentions_post' => [
-                ['post_id' => 4, 'mentions_post_id' => 1],
-            ],
-        ]);
+        $this->assertSame(201, $this->reply(1, '@"normal"#p1 From a hidden discussion.', 2)->getStatusCode());
 
         $this->assertSame([], $this->usernames(['repliedTo' => '1']));
-        $this->assertSame(['carol'], $this->usernames(['repliedTo' => '1'], 1));
+        $this->assertSame(['admin'], $this->usernames(['repliedTo' => '1'], 1));
     }
 
     #[Test]
     public function lists_nobody_for_a_post_the_actor_cannot_see(): void
     {
-        $this->prepareDatabase([
-            Post::class => [
-                ['id' => 4, 'number' => 3, 'discussion_id' => 1, 'created_at' => Carbon::now(), 'user_id' => 5, 'type' => 'comment', 'content' => '<r><POSTMENTION displayname="admin" id="3" number="1" discussionid="2">@"admin"#p3</POSTMENTION></r>'],
-            ],
-            'post_mentions_post' => [
-                ['post_id' => 4, 'mentions_post_id' => 3],
-            ],
-        ]);
+        $this->assertSame(201, $this->reply(1, '@"admin"#p3 Replying to a hidden post.')->getStatusCode());
 
         $this->assertSame([], $this->usernames(['repliedTo' => '3']));
-        $this->assertSame(['carol'], $this->usernames(['repliedTo' => '3'], 1));
+        $this->assertSame(['admin'], $this->usernames(['repliedTo' => '3'], 1));
     }
 
     #[Test]
