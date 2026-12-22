@@ -1,9 +1,21 @@
 datlechin-who-replied:
-  admin:
-    limit_label: Limit number of posts
-    limit_help: The number of posts to show the button to see who replied (default is 5).
 
+  # Translations in this namespace are used by the admin interface.
+  admin:
+
+    # These translations are used in the extension settings page.
+    settings:
+      limit_help: The button is shown on posts with at least this many replies.
+      limit_label: Minimum replies
+
+  # Translations in this namespace are used by the forum user interface.
   forum:
-    button_label: See who replied 
-    post_replies:
-      title: Users Who Reply This
+
+    # These translations are displayed beneath individual posts.
+    post:
+      who_replied_button: See who replied
+
+    # These translations are used by the Users Who Replied modal dialog.
+    who_replied:
+      load_more_button: => core.ref.load_more
+      title: Users Who Replied
